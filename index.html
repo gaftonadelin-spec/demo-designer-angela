@@ -1,0 +1,3040 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>POP ANGELA — Design Vestimentar</title>
+  <meta name="description" content="Pop Angela – designer vestimentar, absolventă a Universității de Vest Timișoara. Piese vestimentare unicate. Colecție de referință: Finding Identity." />
+  <link rel="icon" type="image/jpeg" href="./assets/logo.jpeg" />
+  <link rel="apple-touch-icon" href="./assets/logo.jpeg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com" />
+  <link rel="preload" as="image" href="./assets/poza2.png" fetchpriority="high" />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700&family=Caveat:wght@600&family=Instrument+Serif:ital@1&family=Inter+Tight:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet" />
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script>
+    document.documentElement.classList.add('js');
+  </script>
+  <style>
+    :root {
+      /* Paletă unitară POP ANGELA */
+      --sand-top: #E5DDD4;
+      --sand-mid: #EAE4DC;
+      --sand-bot: #EFEAE4;
+      --bezel: #ECE6E1;
+      --panel-collage: #EFE9E6;
+      --panel-marquee: #DDD2DC;
+      --ink: #26132A;
+      --muted: #6E5873;
+      --pill: #2D1833;
+      --line: #9E9599;
+      --hero-fallback: #3B2F5C;
+      --hero-glass: rgba(45, 24, 51, 0.34);
+      --hero-star: #F4B8A2;
+
+      --hu: min(calc(100vw / 1155), calc(100vh / 767));
+      --hu: min(calc(100vw / 1155), calc(100svh / 767));
+      --u: min(calc(100vw / 1440), calc(100vh / 956));
+      --u: min(calc(100vw / 1440), calc(100svh / 956));
+    }
+
+    @media (max-width: 820px) {
+      :root {
+        --u: calc(100vw / 390);
+        --hu: calc(100vw / 390);
+      }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--ink);
+      color: #FFFFFF;
+      font-family: 'Archivo', system-ui, -apple-system, "Segoe UI", sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    img {
+      transition: opacity 0.35s ease;
+      object-fit: cover;
+      object-position: center top;
+    }
+
+    /* Fundal fix al paginii (paleta POP ANGELA) */
+    .global-hero-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(70% 55% at 85% 8%, rgba(244, 184, 162, 0.22) 0%, rgba(244, 184, 162, 0) 70%),
+        radial-gradient(60% 60% at 8% 92%, rgba(221, 210, 220, 0.20) 0%, rgba(221, 210, 220, 0) 70%),
+        linear-gradient(165deg, #26132A 0%, #3B2F5C 55%, #4A2F55 100%);
+      transform: translateZ(0);
+    }
+
+    .section {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+    }
+
+    a, button {
+      font-family: inherit;
+      color: inherit;
+      text-decoration: none;
+      border: none;
+      background: none;
+      padding: 0;
+      cursor: pointer;
+    }
+
+    html.js .hidden-until-animated { opacity: 0; }
+    html.js .collage-centre-photo { opacity: 0; }
+
+    .panel {
+      position: relative;
+      margin: 0 calc(16 * var(--u));
+      border-radius: calc(36 * var(--u));
+      overflow: hidden;
+    }
+
+    /* ================= SECȚIUNEA 1: HERO ================= */
+    .hero-section {
+      height: 100vh;
+      height: 100svh;
+      min-height: 620px;
+      padding-top: calc(16 * var(--u));
+    }
+
+    .hero-panel {
+      height: calc(100% - 16 * var(--u));
+      background:
+        radial-gradient(70% 70% at 92% 0%, rgba(244, 184, 162, 0.34) 0%, rgba(244, 184, 162, 0) 60%),
+        radial-gradient(70% 80% at 0% 100%, rgba(221, 210, 220, 0.95) 0%, rgba(221, 210, 220, 0) 62%),
+        #EFE9E6;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      color: var(--ink);
+      font-family: 'Inter Tight', system-ui, -apple-system, sans-serif;
+      box-shadow: 0 calc(18 * var(--u)) calc(48 * var(--u)) rgba(22, 12, 36, 0.22);
+    }
+
+    .maren-watermark {
+      position: absolute;
+      left: 50%;
+      bottom: calc(-24 * var(--hu));
+      transform: translateX(-50%);
+      z-index: 1;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-style: italic;
+      font-weight: 500;
+      font-size: calc(245 * var(--hu));
+      line-height: 0.82;
+      letter-spacing: -0.02em;
+      color: rgba(38, 19, 42, 0.06);
+      white-space: nowrap;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .maren-nav {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: calc(76 * var(--hu));
+      z-index: 6;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 calc(34 * var(--hu));
+      animation: heroDropIn 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .maren-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: calc(12 * var(--hu));
+      font-family: 'Playfair Display', Georgia, serif;
+      font-style: italic;
+      font-weight: 500;
+      font-size: calc(22 * var(--hu));
+      letter-spacing: 0.04em;
+      color: var(--ink);
+      line-height: 1;
+    }
+
+    .brand-logo {
+      height: 44px;
+      width: auto;
+      border-radius: 6px;
+      display: block;
+      object-fit: cover;
+      object-position: center;
+      box-shadow: 0 6px 16px rgba(38, 19, 42, 0.22);
+    }
+
+    .maren-nav-right {
+      display: flex;
+      align-items: center;
+      gap: calc(18 * var(--hu));
+    }
+
+    .maren-nav-links {
+      display: flex;
+      align-items: center;
+      font-size: calc(11.5 * var(--hu));
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(38, 19, 42, 0.86);
+    }
+
+    .maren-nav-links a,
+    .maren-nav-links button {
+      padding: calc(6 * var(--hu)) calc(14 * var(--hu));
+      transition: opacity 0.2s ease;
+    }
+
+    .maren-nav-links a:hover,
+    .maren-nav-links button:hover { opacity: 0.6; }
+
+    .maren-nav-sep {
+      width: 1px;
+      height: calc(13 * var(--hu));
+      background: rgba(38, 19, 42, 0.24);
+    }
+
+    .maren-glass-icons {
+      display: flex;
+      align-items: center;
+      gap: calc(10 * var(--hu));
+    }
+
+    .maren-icon-btn {
+      width: calc(36 * var(--hu));
+      height: calc(36 * var(--hu));
+      min-width: 32px;
+      min-height: 32px;
+      border-radius: 50%;
+      background: rgba(38, 19, 42, 0.06);
+      border: 1px solid rgba(38, 19, 42, 0.16);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink);
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .maren-icon-btn:hover {
+      transform: translateY(-1px);
+      background: rgba(38, 19, 42, 0.12);
+    }
+
+    .maren-icon-btn svg {
+      width: calc(15 * var(--hu));
+      height: calc(15 * var(--hu));
+      min-width: 14px;
+      min-height: 14px;
+      display: block;
+    }
+
+    .hero-grid {
+      position: absolute;
+      left: calc(34 * var(--hu));
+      right: calc(34 * var(--hu));
+      top: calc(88 * var(--hu));
+      bottom: calc(34 * var(--hu));
+      z-index: 4;
+      display: grid;
+      grid-template-columns: calc(372 * var(--hu)) minmax(0, 1fr);
+      gap: calc(40 * var(--hu));
+      align-items: center;
+    }
+
+    .hero-copy {
+      animation: heroFadeUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+    }
+
+    .maren-polaroid {
+      width: calc(112 * var(--hu));
+      padding: calc(7 * var(--hu)) calc(7 * var(--hu)) calc(20 * var(--hu));
+      margin: 0 0 calc(22 * var(--hu)) calc(6 * var(--hu));
+      background: #FFFFFF;
+      border-radius: calc(6 * var(--hu));
+      box-shadow: 0 calc(14 * var(--hu)) calc(32 * var(--hu)) rgba(38, 19, 42, 0.24);
+      transform: rotate(-6deg);
+      animation: polaroidSettle 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.45s both;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .maren-polaroid:hover {
+      transform: rotate(-3deg) translateY(calc(-3 * var(--hu))) scale(1.03);
+    }
+
+    .maren-polaroid-photo {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      background: #DFD7CD;
+      border-radius: calc(3 * var(--hu));
+    }
+
+    .maren-polaroid-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+
+    .maren-polaroid-caption {
+      margin-top: calc(6 * var(--hu));
+      text-align: center;
+      font-family: 'Caveat', cursive;
+      font-size: calc(14 * var(--hu));
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1;
+    }
+
+    .hero-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: calc(8 * var(--hu));
+      margin-bottom: calc(14 * var(--hu));
+      font-size: calc(10.5 * var(--hu));
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .hero-eyebrow::before {
+      content: '';
+      width: calc(8 * var(--hu));
+      height: calc(8 * var(--hu));
+      border-radius: 50%;
+      background: var(--hero-star);
+      flex-shrink: 0;
+    }
+
+    .hero-title {
+      margin: 0 0 calc(14 * var(--hu));
+      font-family: 'Playfair Display', Georgia, serif;
+      font-weight: 400;
+      font-size: calc(20.5 * var(--hu));
+      line-height: 1.32;
+      letter-spacing: -0.005em;
+      color: var(--ink);
+    }
+
+    .hero-title em {
+      font-style: italic;
+      font-weight: 500;
+    }
+
+    .hero-sub {
+      margin: 0 0 calc(16 * var(--hu));
+      font-size: calc(13.5 * var(--hu));
+      line-height: 1.55;
+      font-weight: 400;
+      color: var(--muted);
+    }
+
+    .hero-ref {
+      display: inline-flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: calc(6 * var(--hu));
+      margin-bottom: calc(20 * var(--hu));
+      padding: calc(7 * var(--hu)) calc(14 * var(--hu));
+      border-radius: 999px;
+      background: rgba(221, 210, 220, 0.75);
+      border: 1px solid rgba(38, 19, 42, 0.1);
+      font-size: calc(11.5 * var(--hu));
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .hero-ref .it {
+      font-family: 'Instrument Serif', 'Playfair Display', Georgia, serif;
+      font-style: italic;
+      font-size: 1.3em;
+    }
+
+    .maren-cta-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: calc(10 * var(--hu));
+    }
+
+    .maren-pill-btn {
+      height: calc(42 * var(--hu));
+      min-height: 38px;
+      padding: 0 calc(22 * var(--hu));
+      border-radius: 999px;
+      background: var(--ink);
+      color: #FFFFFF;
+      font-size: calc(12.5 * var(--hu));
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: calc(8 * var(--hu));
+      white-space: nowrap;
+      box-shadow: 0 8px 24px rgba(38, 19, 42, 0.22);
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .maren-pill-btn:hover {
+      transform: translateY(-2px);
+      background: #462052;
+    }
+
+    .maren-pill-btn.light {
+      background: rgba(255, 255, 255, 0.7);
+      color: var(--ink);
+      border: 1px solid rgba(38, 19, 42, 0.18);
+      box-shadow: none;
+    }
+
+    .maren-pill-btn.light:hover { background: #FFFFFF; }
+
+    .maren-pill-btn svg {
+      width: calc(14 * var(--hu));
+      height: calc(14 * var(--hu));
+      min-width: 12px;
+      min-height: 12px;
+    }
+
+    .hero-stage-wrap {
+      position: relative;
+      justify-self: center;
+      width: 100%;
+      max-width: calc((100vh - 170px) * 1.778);
+      max-width: calc((100svh - 170px) * 1.778);
+      animation: heroFadeUp 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.35s both;
+    }
+
+    .hero-stage {
+      position: relative;
+      display: block;
+      width: 100%;
+      aspect-ratio: 2500 / 1406;
+      border-radius: calc(26 * var(--hu));
+      overflow: hidden;
+      background: #FFFFFF;
+      box-shadow: 0 calc(24 * var(--hu)) calc(60 * var(--hu)) rgba(38, 19, 42, 0.18);
+      cursor: pointer;
+    }
+
+    .hero-stage img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center center;
+      display: block;
+    }
+
+    .hero-stage-cap {
+      position: absolute;
+      right: calc(14 * var(--hu));
+      top: calc(14 * var(--hu));
+      z-index: 2;
+      padding: calc(6 * var(--hu)) calc(12 * var(--hu));
+      border-radius: 999px;
+      background: rgba(44, 20, 51, 0.78);
+      color: #FFFFFF;
+      font-size: calc(11 * var(--hu));
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .hero-stage-cap .it {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-style: italic;
+      font-size: 1.2em;
+    }
+
+    @keyframes heroDropIn {
+      from { opacity: 0; transform: translateY(-16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes heroFadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes polaroidSettle {
+      from { opacity: 0; transform: translateY(-30px) rotate(-16deg) scale(0.95); }
+      to { opacity: 1; transform: translateY(0) rotate(-6deg) scale(1); }
+    }
+
+    /* ================= SECȚIUNEA 2: COLAJ ATELIER ================= */
+    .collage-section {
+      height: calc(840 * var(--u));
+      padding-top: calc(16 * var(--u));
+    }
+
+    .collage-panel {
+      height: calc(824 * var(--u));
+      background: rgba(45, 24, 51, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 calc(18 * var(--u)) calc(48 * var(--u)) rgba(22, 12, 36, 0.22);
+    }
+
+    .collage-frame {
+      position: relative;
+      width: calc(1408 * var(--u));
+      max-width: 100%;
+      height: 100%;
+      margin: 0 auto;
+    }
+
+    .collage-eyebrow {
+      position: absolute;
+      left: calc(44 * var(--u));
+      top: calc(92 * var(--u));
+      z-index: 5;
+      font-family: 'Inter Tight', system-ui, sans-serif;
+      font-size: calc(12 * var(--u));
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--hero-star);
+    }
+
+    .collage-card-right,
+    .collage-card-centre {
+      position: absolute;
+      overflow: hidden;
+      background: linear-gradient(180deg, #DFD7CD 0%, #CFC5B9 100%);
+      cursor: pointer;
+    }
+
+    .collage-card-right img,
+    .collage-centre-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+
+    .collage-card-centre {
+      left: 50%;
+      transform: translateX(-50%);
+      top: calc(120 * var(--u));
+      width: calc(425 * var(--u));
+      height: calc(600 * var(--u));
+      border-radius: calc(28 * var(--u));
+      z-index: 3;
+      box-shadow: 0 20px 50px rgba(35, 24, 32, 0.18);
+    }
+
+    .collage-centre-photo {
+      position: absolute;
+      inset: 0;
+      will-change: opacity, mask-image, -webkit-mask-image;
+    }
+
+    .collage-card-right {
+      right: calc(44 * var(--u));
+      top: calc(190 * var(--u));
+      width: calc(333 * var(--u));
+      height: calc(500 * var(--u));
+      border-radius: calc(24 * var(--u));
+      z-index: 2;
+      box-shadow: 0 12px 32px rgba(35, 24, 32, 0.16);
+    }
+
+    .collage-label {
+      position: absolute;
+      left: calc(14 * var(--u));
+      bottom: calc(14 * var(--u));
+      z-index: 2;
+      padding: calc(8 * var(--u)) calc(16 * var(--u));
+      border-radius: 999px;
+      background: rgba(44, 20, 51, 0.5);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: #FFFFFF;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-style: italic;
+      font-size: calc(17 * var(--u));
+      line-height: 1.1;
+    }
+
+    .collage-word {
+      position: absolute;
+      left: calc(180 * var(--u));
+      top: calc(330 * var(--u));
+      z-index: 4;
+      font-size: calc(245 * var(--u));
+      font-weight: 400;
+      font-stretch: 105%;
+      line-height: 1;
+      color: rgba(255, 255, 255, 0.08);
+      -webkit-text-stroke: calc(1.4 * var(--u)) rgba(255, 255, 255, 0.42);
+      text-transform: uppercase;
+      white-space: nowrap;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .collage-copy-tl,
+    .collage-copy-bl {
+      position: absolute;
+      left: calc(44 * var(--u));
+      width: calc(360 * var(--u));
+      margin: 0;
+      z-index: 5;
+      font-family: 'Inter Tight', system-ui, sans-serif;
+      font-size: calc(17.5 * var(--u));
+      line-height: 1.45;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      color: rgba(255, 255, 255, 0.95);
+      text-shadow: 0 2px 12px rgba(24, 12, 38, 0.34);
+    }
+
+    .collage-copy-tl { top: calc(124 * var(--u)); }
+
+    .collage-copy-bl {
+      top: calc(590 * var(--u));
+      font-family: 'Playfair Display', Georgia, serif;
+      font-style: italic;
+      font-size: calc(19 * var(--u));
+      line-height: 1.4;
+    }
+
+    /* ================= PANOURI EDITORIALE (SECȚIUNILE 3, 4, GALERIE, CREDITE) ================= */
+    .continuation-section {
+      padding: calc(16 * var(--u)) 0 0 0;
+    }
+
+    .continuation-panel {
+      background: rgba(45, 24, 51, 0.32);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 calc(18 * var(--u)) calc(48 * var(--u)) rgba(22, 12, 36, 0.22);
+      padding: calc(64 * var(--u)) calc(44 * var(--u));
+    }
+
+    .continuation-inner {
+      max-width: calc(1320 * var(--u));
+      margin: 0 auto;
+    }
+
+    .continuation-eyebrow {
+      font-family: 'Inter Tight', system-ui, sans-serif;
+      font-size: calc(12 * var(--u));
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--hero-star);
+      margin-bottom: calc(12 * var(--u));
+    }
+
+    .continuation-title {
+      margin: 0 0 calc(20 * var(--u));
+      font-family: 'Playfair Display', Georgia, serif;
+      font-style: italic;
+      font-size: calc(46 * var(--u));
+      line-height: 1.06;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      color: #FFFFFF;
+    }
+
+    .story-text {
+      margin: 0;
+      font-family: 'Inter Tight', system-ui, sans-serif;
+      font-size: calc(17 * var(--u));
+      line-height: 1.6;
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    .story-quote {
+      margin: 0;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-style: italic;
+      font-weight: 400;
+      font-size: calc(29 * var(--u));
+      line-height: 1.34;
+      letter-spacing: -0.01em;
+      color: #FFFFFF;
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.5fr);
+      gap: calc(64 * var(--u));
+      align-items: center;
+    }
+
+    .split.reverse {
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 0.9fr);
+    }
+
+    .split.reverse .split-media { order: -1; }
+
+    .split + .split {
+      margin-top: calc(64 * var(--u));
+      padding-top: calc(64 * var(--u));
+      border-top: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .split-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: calc(12 * var(--u));
+      margin-top: calc(28 * var(--u));
+    }
+
+    .duo-grid,
+    .quad-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: calc(20 * var(--u));
+    }
+
+    .photo-card {
+      position: relative;
+      border-radius: calc(22 * var(--u));
+      overflow: hidden;
+      aspect-ratio: 2 / 3;
+      background: #E2DAD3;
+      box-shadow: 0 calc(12 * var(--u)) calc(30 * var(--u)) rgba(22, 12, 36, 0.18);
+      cursor: pointer;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+    }
+
+    .quad-grid .photo-card { aspect-ratio: 3 / 4; }
+
+    .photo-card:hover {
+      transform: translateY(calc(-5 * var(--u)));
+      box-shadow: 0 calc(18 * var(--u)) calc(38 * var(--u)) rgba(22, 12, 36, 0.28);
+    }
+
+    .photo-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+
+    .photo-label {
+      position: absolute;
+      left: calc(12 * var(--u));
+      right: calc(12 * var(--u));
+      bottom: calc(12 * var(--u));
+      display: flex;
+      align-items: baseline;
+      gap: calc(8 * var(--u));
+      padding: calc(10 * var(--u)) calc(14 * var(--u));
+      border-radius: calc(14 * var(--u));
+      background: rgba(239, 233, 230, 0.92);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: var(--ink);
+      font-family: 'Inter Tight', system-ui, sans-serif;
+      font-size: calc(13.5 * var(--u));
+      font-weight: 500;
+      line-height: 1.25;
+    }
+
+    .photo-label .n {
+      font-size: 0.82em;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+    }
+
+    .gallery-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: calc(28 * var(--u));
+      margin-bottom: calc(36 * var(--u));
+      flex-wrap: wrap;
+    }
+
+    .gallery-head .continuation-title { margin-bottom: 0; }
+
+    .gallery-head .story-text { max-width: calc(440 * var(--u)); font-size: calc(15 * var(--u)); }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: calc(20 * var(--u));
+    }
+
+    .cta-pill {
+      height: calc(48 * var(--u));
+      min-height: 40px;
+      padding: 0 calc(26 * var(--u));
+      border-radius: 999px;
+      font-family: 'Inter Tight', system-ui, sans-serif;
+      font-size: calc(13.5 * var(--u));
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .cta-pill:hover { transform: translateY(-2px); }
+
+    .cta-dark {
+      background: var(--pill);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+    }
+
+    .cta-light {
+      background: #EFE9E6;
+      color: var(--ink);
+      box-shadow: 0 6px 20px rgba(35, 24, 32, 0.07);
+    }
+
+    /* Credite / Contribuții */
+    .credits-section {
+      padding: calc(16 * var(--u)) 0 calc(24 * var(--u));
+    }
+
+    .credits-panel {
+      background: rgba(38, 19, 42, 0.5);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: calc(44 * var(--u)) calc(44 * var(--u)) calc(32 * var(--u));
+    }
+
+    .credits-title {
+      margin: 0 0 calc(22 * var(--u));
+      font-family: 'Playfair Display', Georgia, serif;
+      font-style: italic;
+      font-weight: 500;
+      font-size: calc(24 * var(--u));
+      color: #FFFFFF;
+    }
+
+    .credits-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: calc(20 * var(--u)) calc(36 * var(--u));
+      margin: 0;
+    }
+
+    .credits-grid dt {
+      margin-bottom: calc(5 * var(--u));
+      font-family: 'Inter Tight', system-ui, sans-serif;
+      font-size: calc(11 * var(--u));
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--hero-star);
+    }
+
+    .credits-grid dd {
+      margin: 0;
+      font-family: 'Inter Tight', system-ui, sans-serif;
+      font-size: calc(14 * var(--u));
+      line-height: 1.5;
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    .site-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: calc(16 * var(--u));
+      flex-wrap: wrap;
+      margin-top: calc(36 * var(--u));
+      padding-top: calc(22 * var(--u));
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+      font-family: 'Inter Tight', system-ui, sans-serif;
+      font-size: calc(13 * var(--u));
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    .site-footer-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .site-footer-brand strong {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-style: italic;
+      font-weight: 500;
+      font-size: 16px;
+      color: #FFFFFF;
+    }
+
+    /* ================= SECȚIUNEA 5: PROCESUL DE CREAȚIE 3D ================= */
+    .finale-list {
+      position: relative;
+      z-index: 1;
+      margin-top: calc(16 * var(--u));
+    }
+
+    .finale-list__wrap {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      margin: 0 calc(16 * var(--u));
+      border-radius: calc(36 * var(--u));
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      box-shadow: 0 calc(22 * var(--u)) calc(56 * var(--u)) rgba(22, 12, 36, 0.28);
+    }
+
+    .finale-main__wrap {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .finale-slide {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      height: 100svh;
+      min-height: 660px;
+    }
+
+    .finale-perspective {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      perspective: 250vw;
+    }
+
+    .finale-content {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: calc(64 * var(--u)) calc(48 * var(--u)) calc(36 * var(--u));
+      color: #3a1d43;
+      overflow: hidden;
+      will-change: transform, opacity;
+      transform-origin: 50% 50%;
+    }
+
+    .finale-content.s1 { background: linear-gradient(180deg, #f9d6c8 0%, #efcfdc 48%, #d8c5f1 100%); }
+    .finale-content.s2 { background: linear-gradient(180deg, #f6d0d9 0%, #e7c9e8 50%, #cdb9ef 100%); }
+    .finale-content.s3 { background: linear-gradient(180deg, #f8dccd 0%, #f1cfe0 50%, #dcc3ee 100%); }
+    .finale-content.s4 { background: linear-gradient(180deg, #efd2ea 0%, #e2c6ef 50%, #c9b6f0 100%); }
+
+    .finale-top { position: relative; z-index: 2; }
+
+    .finale-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: calc(8 * var(--u));
+      font-family: 'Inter Tight', system-ui, sans-serif;
+      font-size: calc(11.5 * var(--u));
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(58, 29, 67, 0.72);
+      margin-bottom: calc(14 * var(--u));
+    }
+
+    .finale-title-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: calc(24 * var(--u));
+    }
+
+    .finale-h {
+      margin: 0;
+      font-family: 'Inter Tight', system-ui, sans-serif;
+      font-size: calc(64 * var(--u));
+      line-height: 0.98;
+      font-weight: 400;
+      letter-spacing: -0.03em;
+      color: #3a1d43;
+    }
+
+    .finale-h .it {
+      font-family: 'Instrument Serif', 'Playfair Display', Georgia, serif;
+      font-style: italic;
+      font-weight: 400;
+      font-size: 1.08em;
+      letter-spacing: -0.01em;
+    }
+
+    .finale-num {
+      font-family: 'Inter Tight', system-ui, sans-serif;
+      font-size: calc(96 * var(--u));
+      line-height: 0.85;
+      font-weight: 500;
+      letter-spacing: -0.04em;
+      color: #3a1d43;
+      user-select: none;
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+
+    .finale-num span { opacity: 0.35; }
+
+    .finale-info-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: calc(36 * var(--u));
+      margin-top: calc(26 * var(--u));
+      max-width: calc(980 * var(--u));
+    }
+
+    .finale-tag {
+      display: flex;
+      align-items: center;
+      gap: calc(10 * var(--u));
+      font-family: 'Inter Tight', system-ui, sans-serif;
+      font-size: calc(19 * var(--u));
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      color: #3a1d43;
+    }
+
+    .finale-tag .sn {
+      font-size: 0.72em;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: rgba(58, 29, 67, 0.55);
+    }
+
+    .finale-dot {
+      width: calc(11 * var(--u));
+      height: calc(11 * var(--u));
+      border-radius: 50%;
+      background: #b9a4ea;
+      flex-shrink: 0;
+    }
+
+    .finale-p {
+      margin: calc(7 * var(--u)) 0 0 calc(21 * var(--u));
+      font-family: 'Inter Tight', system-ui, sans-serif;
+      font-size: calc(15 * var(--u));
+      line-height: 1.45;
+      color: rgba(58, 29, 67, 0.78);
+    }
+
+    .finale-row {
+      display: flex;
+      gap: calc(16 * var(--u));
+      height: min(calc(360 * var(--u)), 39vh);
+      margin-top: calc(20 * var(--u));
+    }
+
+    .finale-card {
+      position: relative;
+      flex: 1;
+      border-radius: calc(22 * var(--u));
+      overflow: hidden;
+      background: #e6d8e4;
+      box-shadow: 0 calc(18 * var(--u)) calc(42 * var(--u)) rgba(58, 29, 67, 0.14);
+      cursor: pointer;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .finale-card:hover { transform: translateY(calc(-4 * var(--u))); }
+    .finale-card.w { flex: 1.95; }
+
+    .finale-card.pick {
+      outline: 3px solid #ffffff;
+      outline-offset: -3px;
+    }
+
+    .finale-card img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+
+    .finale-cap {
+      position: absolute;
+      left: calc(12 * var(--u));
+      right: calc(12 * var(--u));
+      bottom: calc(12 * var(--u));
+      z-index: 2;
+      min-height: calc(42 * var(--u));
+      padding: calc(6 * var(--u)) calc(16 * var(--u));
+      border-radius: calc(14 * var(--u));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: rgba(44, 20, 51, 0.48);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: #ffffff;
+      font-family: 'Inter Tight', system-ui, sans-serif;
+      font-size: calc(13.5 * var(--u));
+      font-weight: 500;
+    }
+
+    .finale-chip {
+      position: absolute;
+      top: calc(12 * var(--u));
+      left: calc(12 * var(--u));
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      gap: calc(6 * var(--u));
+      padding: calc(6 * var(--u)) calc(12 * var(--u));
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.88);
+      color: #3a1d43;
+      font-family: 'Inter Tight', system-ui, sans-serif;
+      font-size: calc(11.5 * var(--u));
+      font-weight: 500;
+    }
+
+    .finale-chip-spin {
+      width: calc(13 * var(--u));
+      height: calc(13 * var(--u));
+      animation: finaleSpinStep 1s steps(8) infinite;
+      display: block;
+    }
+
+    @keyframes finaleSpinStep { to { transform: rotate(360deg); } }
+
+    .finale-closing-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: calc(16 * var(--u));
+      padding-top: calc(14 * var(--u));
+      margin-top: calc(14 * var(--u));
+      border-top: 1px solid rgba(58, 29, 67, 0.14);
+      font-family: 'Inter Tight', system-ui, sans-serif;
+      font-size: calc(13 * var(--u));
+      color: rgba(58, 29, 67, 0.78);
+      flex-wrap: wrap;
+    }
+
+    .finale-closing-bar strong {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-style: italic;
+      font-weight: 500;
+      font-size: calc(16 * var(--u));
+      color: #3a1d43;
+    }
+
+    .finale-closing-btns {
+      display: flex;
+      align-items: center;
+      gap: calc(10 * var(--u));
+      flex-wrap: wrap;
+    }
+
+    .finale-btn-primary,
+    .finale-btn-secondary {
+      height: calc(40 * var(--u));
+      min-height: 36px;
+      padding: 0 calc(20 * var(--u));
+      border-radius: 999px;
+      font-size: calc(12.5 * var(--u));
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .finale-btn-primary { background: #2c1433; color: #ffffff; }
+    .finale-btn-primary:hover { transform: translateY(-2px); background: #462052; }
+    .finale-btn-secondary { background: rgba(255, 255, 255, 0.85); color: #3a1d43; }
+    .finale-btn-secondary:hover { transform: translateY(-2px); background: #ffffff; }
+
+    /* ================= MODAL INTERACTIV ================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(35, 24, 32, 0.56);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      width: 100%;
+      max-width: 820px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--bezel);
+      border: 1px solid rgba(35, 24, 32, 0.14);
+      border-radius: 28px;
+      padding: 28px;
+      color: var(--ink);
+      font-family: 'Inter Tight', system-ui, sans-serif;
+      position: relative;
+      box-shadow: 0 24px 60px rgba(35, 24, 32, 0.25);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--sand-top);
+      color: var(--ink);
+      font-size: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+      padding-right: 42px;
+    }
+
+    .modal-tab-btn {
+      height: 38px;
+      padding: 0 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      background: var(--sand-top);
+      color: var(--ink);
+    }
+
+    .modal-tab-btn.active {
+      background: var(--pill);
+      color: #FFFFFF;
+    }
+
+    .modal-badge {
+      display: inline-block;
+      background: var(--panel-marquee);
+      color: var(--ink);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      padding: 5px 12px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .modal-title {
+      margin: 0 0 8px 0;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-style: italic;
+      font-weight: 500;
+      font-size: 28px;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+
+    .modal-desc {
+      margin: 0 0 20px 0;
+      font-size: 14px;
+      line-height: 1.52;
+      color: var(--muted);
+    }
+
+    .lookbook-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+      gap: 12px;
+    }
+
+    .lookbook-item {
+      border-radius: 16px;
+      overflow: hidden;
+      background: linear-gradient(180deg, #DFD7CD 0%, #CFC5B9 100%);
+      aspect-ratio: 2 / 3;
+      position: relative;
+      border: 1px solid rgba(35, 24, 32, 0.1);
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .lookbook-item.wide {
+      grid-column: 1 / -1;
+      aspect-ratio: 2500 / 1406;
+      background: #FFFFFF;
+    }
+
+    .lookbook-item:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 24px rgba(38, 19, 42, 0.16);
+    }
+
+    .lookbook-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+
+    .lookbook-item.wide img { object-fit: contain; object-position: center; }
+
+    .lookbook-item:hover img { transform: scale(1.04); }
+    .lookbook-item.wide:hover img { transform: none; }
+
+    .lookbook-badge-hint {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: rgba(239, 233, 230, 0.88);
+      color: var(--ink);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+    }
+
+    .lookbook-caption {
+      position: absolute;
+      left: 8px;
+      right: 8px;
+      bottom: 8px;
+      padding: 6px 10px;
+      border-radius: 10px;
+      background: rgba(35, 24, 32, 0.82);
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 500;
+      line-height: 1.25;
+    }
+
+    .lookbook-item.wide .lookbook-caption { right: auto; }
+
+    .piece-detail-view {
+      display: none;
+      animation: heroFadeUp 0.3s ease both;
+    }
+
+    .piece-detail-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink);
+      background: var(--sand-top);
+      padding: 8px 16px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+      transition: background-color 0.2s ease;
+    }
+
+    .piece-detail-back:hover { background: var(--panel-marquee); }
+
+    .piece-detail-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .piece-detail-photo {
+      border-radius: 20px;
+      overflow: hidden;
+      aspect-ratio: 2 / 3;
+      background: linear-gradient(180deg, #DFD7CD 0%, #CFC5B9 100%);
+      border: 1px solid rgba(35, 24, 32, 0.1);
+      box-shadow: 0 12px 32px rgba(38, 19, 42, 0.12);
+    }
+
+    .piece-detail-photo.wide {
+      aspect-ratio: 2500 / 1406;
+      background: #FFFFFF;
+    }
+
+    .piece-detail-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+
+    .piece-detail-photo.wide img { object-fit: contain; object-position: center; }
+
+    .piece-detail-info {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .piece-detail-tag {
+      display: inline-block;
+      align-self: flex-start;
+      background: var(--panel-marquee);
+      color: var(--ink);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      padding: 5px 12px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .piece-detail-title {
+      margin: 0 0 12px 0;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-style: italic;
+      font-size: 26px;
+      font-weight: 500;
+      line-height: 1.15;
+      color: var(--ink);
+    }
+
+    .piece-detail-story {
+      margin: 0 0 16px 0;
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--ink);
+    }
+
+    .piece-detail-highlights {
+      list-style: none;
+      padding: 14px 16px;
+      margin: 0 0 18px 0;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.65);
+      border: 1px solid rgba(38, 19, 42, 0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .piece-detail-highlights li strong { color: var(--ink); }
+
+    .piece-detail-cta {
+      width: 100%;
+      min-height: 46px;
+      padding: 0 16px;
+      border-radius: 999px;
+      background: var(--pill);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .piece-detail-cta:hover {
+      transform: translateY(-2px);
+      background: #462052;
+    }
+
+    .modal-form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0 14px;
+    }
+
+    .modal-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 12px;
+      min-width: 0;
+    }
+
+    .modal-field.full { grid-column: 1 / -1; }
+
+    .modal-field label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+      letter-spacing: 0.02em;
+    }
+
+    .modal-field input,
+    .modal-field select,
+    .modal-field textarea {
+      width: 100%;
+      border-radius: 12px;
+      border: 1px solid rgba(35, 24, 32, 0.2);
+      background: #FFFFFF;
+      padding: 10px 14px;
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .modal-field input:focus,
+    .modal-field select:focus,
+    .modal-field textarea:focus {
+      border-color: var(--muted);
+      box-shadow: 0 0 0 3px rgba(221, 210, 220, 0.9);
+    }
+
+    .modal-field select:invalid { color: #8f8392; }
+
+    .modal-field input,
+    .modal-field select { height: 44px; }
+
+    .modal-field textarea { resize: vertical; min-height: 70px; }
+
+    .modal-submit {
+      width: 100%;
+      height: 46px;
+      border-radius: 999px;
+      background: var(--pill);
+      color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 500;
+      margin-top: 6px;
+      transition: background-color 0.2s ease;
+    }
+
+    .modal-submit:hover { background: #462052; }
+
+    .modal-confirm {
+      display: none;
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: var(--panel-marquee);
+      color: var(--ink);
+      font-size: 13.5px;
+      line-height: 1.48;
+    }
+
+    @media (max-width: 640px) {
+      .piece-detail-layout {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      .piece-detail-photo:not(.wide) {
+        max-height: 380px;
+        aspect-ratio: auto;
+        height: 380px;
+      }
+
+      .piece-detail-title { font-size: 22px; }
+
+      .modal-form-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 540px) {
+      .modal-backdrop { padding: 12px; }
+
+      .modal-card {
+        padding: 20px 16px;
+        border-radius: 22px;
+      }
+
+      .modal-title { font-size: 22px; }
+
+      .lookbook-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+      }
+    }
+
+    /* ================= LAYOUT MOBIL (< 821px) ================= */
+    @media (max-width: 820px) {
+      .panel {
+        margin: 0 calc(8 * var(--u));
+        border-radius: calc(24 * var(--u));
+      }
+
+      /* Hero */
+      .hero-section {
+        height: auto;
+        min-height: 100vh;
+        min-height: 100svh;
+        padding-top: calc(8 * var(--u));
+      }
+
+      .hero-panel {
+        height: auto;
+        min-height: calc(100svh - 8 * var(--u));
+        padding-bottom: calc(22 * var(--hu));
+      }
+
+      .maren-nav {
+        position: relative;
+        height: 64px;
+        padding: 0 calc(16 * var(--hu));
+      }
+
+      .maren-brand { font-size: calc(17 * var(--hu)); gap: 10px; }
+
+      .maren-nav-links { display: none; }
+
+      .maren-icon-btn {
+        width: 36px;
+        height: 36px;
+      }
+
+      .hero-grid {
+        position: relative;
+        inset: auto;
+        padding: calc(10 * var(--hu)) calc(18 * var(--hu)) 0;
+        grid-template-columns: 1fr;
+        gap: calc(24 * var(--hu));
+      }
+
+      .maren-polaroid {
+        float: right;
+        width: calc(104 * var(--hu));
+        margin: calc(4 * var(--hu)) calc(2 * var(--hu)) calc(10 * var(--hu)) calc(14 * var(--hu));
+        padding: calc(6 * var(--hu)) calc(6 * var(--hu)) calc(18 * var(--hu));
+      }
+
+      .maren-polaroid-caption { font-size: calc(13 * var(--hu)); }
+
+      .hero-eyebrow { font-size: calc(10 * var(--hu)); }
+
+      .hero-title { font-size: calc(19 * var(--hu)); line-height: 1.32; }
+
+      .hero-sub { font-size: calc(14 * var(--hu)); clear: both; }
+
+      .hero-ref { font-size: calc(12 * var(--hu)); }
+
+      .maren-pill-btn {
+        height: 42px;
+        padding: 0 calc(18 * var(--hu));
+        font-size: calc(13 * var(--hu));
+      }
+
+      .hero-stage-wrap { max-width: none; }
+
+      .hero-stage { border-radius: calc(16 * var(--hu)); }
+
+      .hero-stage-cap {
+        top: calc(8 * var(--hu));
+        right: calc(8 * var(--hu));
+        font-size: calc(10 * var(--hu));
+        padding: calc(4 * var(--hu)) calc(9 * var(--hu));
+      }
+
+      .maren-watermark {
+        font-size: calc(92 * var(--hu));
+        bottom: calc(-8 * var(--hu));
+      }
+
+      /* Colaj */
+      .collage-section {
+        height: calc(640 * var(--u));
+        padding-top: calc(8 * var(--u));
+      }
+
+      .collage-panel {
+        height: calc(632 * var(--u));
+        background: rgba(45, 24, 51, 0.42);
+        backdrop-filter: blur(6px);
+        -webkit-backdrop-filter: blur(6px);
+      }
+
+      .collage-frame { width: 100%; }
+
+      .collage-eyebrow {
+        left: calc(16 * var(--u));
+        top: calc(24 * var(--u));
+        font-size: calc(10.5 * var(--u));
+      }
+
+      .collage-copy-tl {
+        left: calc(16 * var(--u));
+        top: calc(48 * var(--u));
+        width: calc(342 * var(--u));
+        font-size: calc(13.5 * var(--u));
+      }
+
+      .collage-card-centre {
+        left: calc(16 * var(--u));
+        transform: none;
+        top: calc(170 * var(--u));
+        width: calc(200 * var(--u));
+        height: calc(300 * var(--u));
+        border-radius: calc(16 * var(--u));
+      }
+
+      .collage-card-right {
+        right: calc(16 * var(--u));
+        top: calc(300 * var(--u));
+        width: calc(146 * var(--u));
+        height: calc(219 * var(--u));
+        border-radius: calc(14 * var(--u));
+      }
+
+      .collage-label {
+        left: calc(8 * var(--u));
+        bottom: calc(8 * var(--u));
+        padding: calc(5 * var(--u)) calc(10 * var(--u));
+        font-size: calc(12.5 * var(--u));
+      }
+
+      .collage-word {
+        left: calc(16 * var(--u));
+        top: calc(250 * var(--u));
+        font-size: calc(72 * var(--u));
+        -webkit-text-stroke: calc(1.2 * var(--u)) rgba(255, 255, 255, 0.45);
+      }
+
+      .collage-copy-bl {
+        left: calc(16 * var(--u));
+        top: calc(492 * var(--u));
+        width: calc(196 * var(--u));
+        font-size: calc(13.5 * var(--u));
+      }
+
+      /* Panouri editoriale */
+      .continuation-section { padding: calc(8 * var(--u)) 0 0 0; }
+
+      .continuation-panel {
+        padding: calc(32 * var(--u)) calc(16 * var(--u));
+        background: rgba(45, 24, 51, 0.46);
+        backdrop-filter: blur(6px);
+        -webkit-backdrop-filter: blur(6px);
+      }
+
+      .continuation-eyebrow { font-size: calc(10.5 * var(--u)); }
+
+      .continuation-title { font-size: calc(28 * var(--u)); margin-bottom: calc(14 * var(--u)); }
+
+      .story-text { font-size: calc(14.5 * var(--u)); }
+
+      .story-quote { font-size: calc(19 * var(--u)); }
+
+      .split,
+      .split.reverse {
+        grid-template-columns: 1fr;
+        gap: calc(24 * var(--u));
+      }
+
+      .split.reverse .split-media { order: 0; }
+
+      .split + .split {
+        margin-top: calc(32 * var(--u));
+        padding-top: calc(32 * var(--u));
+      }
+
+      .duo-grid,
+      .quad-grid,
+      .gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: calc(10 * var(--u));
+      }
+
+      .photo-card { border-radius: calc(14 * var(--u)); }
+
+      .photo-label {
+        left: calc(6 * var(--u));
+        right: calc(6 * var(--u));
+        bottom: calc(6 * var(--u));
+        padding: calc(6 * var(--u)) calc(8 * var(--u));
+        border-radius: calc(10 * var(--u));
+        font-size: calc(11.5 * var(--u));
+        flex-wrap: wrap;
+        gap: 2px 6px;
+      }
+
+      .gallery-head { margin-bottom: calc(22 * var(--u)); }
+
+      .gallery-head .story-text { font-size: calc(14 * var(--u)); }
+
+      .cta-pill {
+        height: 42px;
+        padding: 0 calc(18 * var(--u));
+        font-size: calc(13 * var(--u));
+      }
+
+      .credits-section { padding: calc(8 * var(--u)) 0 calc(16 * var(--u)); }
+
+      .credits-panel { padding: calc(28 * var(--u)) calc(18 * var(--u)) calc(22 * var(--u)); }
+
+      .credits-title { font-size: calc(22 * var(--u)); }
+
+      .credits-grid {
+        grid-template-columns: 1fr;
+        gap: calc(14 * var(--u));
+      }
+
+      .credits-grid dt { font-size: calc(10.5 * var(--u)); }
+
+      .credits-grid dd { font-size: calc(13.5 * var(--u)); }
+
+      .site-footer { font-size: calc(12 * var(--u)); }
+
+      /* Procesul 3D */
+      .finale-list { margin-top: calc(8 * var(--u)); }
+
+      .finale-list__wrap {
+        margin: 0 calc(8 * var(--u));
+        border-radius: calc(24 * var(--u));
+      }
+
+      .finale-content { padding: calc(34 * var(--u)) calc(18 * var(--u)) calc(18 * var(--u)); }
+
+      .finale-eyebrow { font-size: calc(10 * var(--u)); margin-bottom: calc(10 * var(--u)); }
+
+      .finale-h { font-size: calc(29 * var(--u)); }
+
+      .finale-num { font-size: calc(40 * var(--u)); }
+
+      .finale-info-grid {
+        grid-template-columns: 1fr;
+        gap: calc(10 * var(--u));
+        margin-top: calc(14 * var(--u));
+      }
+
+      .finale-tag { font-size: calc(15 * var(--u)); }
+
+      .finale-p {
+        font-size: calc(12.5 * var(--u));
+        margin-top: calc(3 * var(--u));
+        line-height: 1.4;
+      }
+
+      .finale-row {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-rows: calc(125 * var(--u)) calc(105 * var(--u));
+        height: auto;
+        gap: calc(8 * var(--u));
+        margin-top: calc(12 * var(--u));
+      }
+
+      .finale-card.w { grid-column: 1 / -1; }
+
+      .finale-card:nth-child(4) { display: none; }
+
+      .finale-cap {
+        min-height: calc(30 * var(--u));
+        font-size: calc(11 * var(--u));
+        padding: calc(4 * var(--u)) calc(10 * var(--u));
+      }
+
+      .finale-closing-bar { font-size: calc(11.5 * var(--u)); }
+
+      .finale-btn-primary,
+      .finale-btn-secondary { font-size: calc(12 * var(--u)); padding: 0 calc(14 * var(--u)); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html.js .hidden-until-animated,
+      html.js .collage-centre-photo {
+        opacity: 1 !important;
+        mask-image: none !important;
+        -webkit-mask-image: none !important;
+      }
+      .maren-nav,
+      .hero-copy,
+      .hero-stage-wrap,
+      .maren-polaroid {
+        animation: none !important;
+        opacity: 1 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- FUNDAL FIX AL PAGINII -->
+  <div class="global-hero-bg" aria-hidden="true"></div>
+
+  <!-- SECȚIUNEA 1: HERO -->
+  <section class="section hero-section" id="heroSection" aria-label="POP ANGELA — Design Vestimentar">
+    <div class="panel hero-panel">
+
+      <div class="maren-watermark" aria-hidden="true">POP ANGELA</div>
+
+      <header class="maren-nav">
+        <a href="#heroSection" class="maren-brand" aria-label="POP ANGELA — începutul paginii">
+          <img class="brand-logo" src="./assets/logo.jpeg" width="44" height="44" decoding="async" alt="Logo Pop Angela Design Vestimentar" />
+          <span>POP ANGELA</span>
+        </a>
+
+        <div class="maren-nav-right">
+          <nav class="maren-nav-links" aria-label="Navigație principală">
+            <a href="#collageSection">ATELIER</a>
+            <span class="maren-nav-sep" aria-hidden="true"></span>
+            <a href="#structuredSection">COLECȚIE</a>
+            <span class="maren-nav-sep" aria-hidden="true"></span>
+            <a href="#finaleSection">PROCES</a>
+            <span class="maren-nav-sep" aria-hidden="true"></span>
+            <button type="button" data-open-modal="programare">PROGRAMARE</button>
+          </nav>
+
+          <div class="maren-glass-icons">
+            <button type="button" class="maren-icon-btn" data-open-modal="colecție" aria-label="Colecția Atelier">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M12 20.5s-7-4.5-9.2-8.8C1.2 8.5 3.3 5 6.8 5c2 0 3.6 1 5.2 2.8C13.6 6 15.2 5 17.2 5c3.5 0 5.6 3.5 4 6.7-2.2 4.3-9.2 8.8-9.2 8.8z" />
+              </svg>
+            </button>
+            <button type="button" class="maren-icon-btn" data-open-modal="programare" aria-label="Programează o consultanță">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <rect x="4" y="5.5" width="16" height="14.5" rx="2.5" />
+                <path d="M8 3.5v4M16 3.5v4M4 10h16" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <figure class="maren-polaroid" style="margin-top:0">
+            <div class="maren-polaroid-photo">
+              <img src="./assets/poza1.jpeg" width="864" height="1152" decoding="async" alt="Portretul designerului Pop Angela" />
+            </div>
+            <figcaption class="maren-polaroid-caption">Pop Angela</figcaption>
+          </figure>
+
+          <div class="hero-eyebrow">Design vestimentar · Timișoara</div>
+
+          <h1 class="hero-title">
+            <em>Pop Angela</em> – designer vestimentar, absolventă a Universității de Vest Timișoara, Facultatea de Arte vizuale, Modă și Design Vestimentar (promoția 2026).
+          </h1>
+
+          <p class="hero-sub">
+            Creez piese vestimentare unicate în care se regăsesc expresia identității personale bazată pe valori ale sinelui interior.
+          </p>
+
+          <div class="hero-ref">Colecție de referință: <span class="it">Finding Identity</span></div>
+
+          <div class="maren-cta-row">
+            <button type="button" class="maren-pill-btn" data-open-modal="colecție">Vezi Colecția</button>
+            <button type="button" class="maren-pill-btn light" data-open-modal="programare" aria-label="Programează o consultanță">
+              Programează o consultanță
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M7 17L17 7M9 7h8v8" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="hero-stage-wrap">
+          <div class="hero-stage" data-piece-index="0" role="button" tabindex="0" aria-label="Vezi colecția Finding Identity — 5 siluete">
+            <img
+              src="./assets/poza2.png"
+              width="2500"
+              height="1406"
+              loading="eager"
+              fetchpriority="high"
+              decoding="async"
+              alt="Colecția Finding Identity — cinci siluete create de Pop Angela"
+            />
+            <span class="hero-stage-cap"><span class="it">Finding Identity</span> · 5 siluete</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECȚIUNEA 2: COLAJ ATELIER -->
+  <section class="section collage-section" id="collageSection" aria-label="Colaj Atelier">
+    <div class="panel collage-panel">
+      <div class="collage-frame" id="collageFrame">
+        <div class="collage-eyebrow hidden-until-animated">Colaj Atelier</div>
+
+        <p class="collage-copy-tl hidden-until-animated">
+          Îmbrăcămintea transmite valorile interioare ca autenticitatea, vitalitatea sau frumusețea efemerului ale individualității tale care pot fi puse în echilibru cu potențialul tău în ținute personalizate cu stil.
+        </p>
+
+        <div class="collage-word hidden-until-animated" id="collageWord" aria-hidden="true">ATELIER</div>
+
+        <div class="collage-card-centre" data-piece-index="1" role="button" tabindex="0" aria-label="Vezi piesa Expresivitate">
+          <div class="collage-centre-photo" id="collageCentrePhoto">
+            <img loading="lazy" decoding="async" src="./assets/poza4.jpeg" width="523" height="785" alt="Expresivitate — tunică lungă din in cu fustă amplă brună și evantai din dantelă" />
+          </div>
+          <span class="collage-label">Expresivitate</span>
+        </div>
+
+        <div class="collage-card-right hidden-until-animated" data-piece-index="2" role="button" tabindex="0" aria-label="Vezi piesa Deconstrucție">
+          <img loading="lazy" decoding="async" src="./assets/poza5.jpeg" width="493" height="739" alt="Deconstrucție — jachetă petrecută crem cu inserție țesută și cordoane" />
+          <span class="collage-label">Deconstrucție</span>
+        </div>
+
+        <p class="collage-copy-bl hidden-until-animated">
+          Ținuta exprimă semnificațiile esențiale ale sinelui interior redate în formă, dimensiune, linii de croi, stil, materialitate și culoare.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECȚIUNEA 3: SILUETE STRUCTURATE -->
+  <section class="section continuation-section" id="structuredSection" aria-labelledby="structuredTitle">
+    <div class="panel continuation-panel">
+      <div class="continuation-inner">
+        <div class="split">
+          <div class="split-copy">
+            <div class="continuation-eyebrow">Finding Identity · Avangardă contemporană</div>
+            <h2 class="continuation-title" id="structuredTitle">Siluete structurate în creația vestimentară</h2>
+            <p class="story-text">
+              Redefinirea identității prin crearea unor ținute unice, imprevizibile în stil avangardist, contemporan se pot realiza, pentru persoane care apreciază arta și designul vestimentar personalizat.
+            </p>
+            <div class="split-actions">
+              <button type="button" class="cta-pill cta-light" data-open-modal="colecție">Vezi Colecția</button>
+              <button type="button" class="cta-pill cta-dark" data-open-modal="programare">Programează o consultanță</button>
+            </div>
+          </div>
+
+          <div class="split-media duo-grid">
+            <div class="photo-card" data-piece-index="3" role="button" tabindex="0" aria-label="Vezi piesa Asimetrie cu inserții artizanale">
+              <img loading="lazy" decoding="async" src="./assets/poza6.jpeg" width="492" height="739" alt="Asimetrie cu inserții artizanale — pelerină țesută crem și pantaloni largi" />
+              <div class="photo-label">Asimetrie cu inserții artizanale</div>
+            </div>
+            <div class="photo-card" data-piece-index="4" role="button" tabindex="0" aria-label="Vezi piesa Volumetrii">
+              <img loading="lazy" decoding="async" src="./assets/poza7.jpeg" width="496" height="743" alt="Volumetrii — ansamblu brun cu pantaloni ampli despicați lateral" />
+              <div class="photo-label">Volumetrii</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECȚIUNEA 4: SILUETE FLUIDE ȘI TEXTURI NATURALE -->
+  <section class="section continuation-section" id="fluidSection" aria-labelledby="fluidTitle">
+    <div class="panel continuation-panel">
+      <div class="continuation-inner">
+        <div class="split reverse">
+          <div class="split-copy">
+            <div class="continuation-eyebrow">Introspecție · Echilibru</div>
+            <p class="story-quote">
+              Dincolo de imagine, creația vestimentară care stimulează introspecția în procesul de cunoaștere a individualității, devine un limbaj între universul interior și realitatea socială ca element de mediere.
+            </p>
+          </div>
+
+          <div class="split-media duo-grid">
+            <div class="photo-card" data-piece-index="5" role="button" tabindex="0" aria-label="Vezi piesa Introspecție">
+              <img loading="lazy" decoding="async" src="./assets/poza8.jpeg" width="522" height="783" alt="Introspecție — ansamblu bej petrecut, purtat pe taburet din lemn printre ierburi uscate" />
+              <div class="photo-label">Introspecție</div>
+            </div>
+            <div class="photo-card" data-piece-index="6" role="button" tabindex="0" aria-label="Vezi piesa Echilibru">
+              <img loading="lazy" decoding="async" src="./assets/poza9.jpeg" width="519" height="780" alt="Echilibru — trei siluete din colecție în tonuri de bej și brun" />
+              <div class="photo-label">Echilibru</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="split">
+          <div class="split-copy">
+            <div class="continuation-eyebrow">Tehnici creative · Materiale naturale</div>
+            <h2 class="continuation-title" id="fluidTitle">Siluete fluide și texturi naturale</h2>
+            <p class="story-text">
+              Prin tehnici creative de fragmentare, suprapunere, multiplicare și încastrări, se pot obține construcții sculpturale funcționale care lasă privitorul să se confrunte cu propria interpretare. Inspirațiile pot fi din natură, pictură, sculptură, filozofie, artizanat sau alte surse. Pentru realizarea ținutei se pot folosi materiale ca stofa, denimul, mătasea sau inul, într-o paletă cromatică diversă.
+            </p>
+          </div>
+
+          <div class="split-media quad-grid">
+            <div class="photo-card" data-piece-index="7" role="button" tabindex="0" aria-label="Vezi piesa Texturi reliefate">
+              <img loading="lazy" decoding="async" src="./assets/poza10.jpeg" width="452" height="678" alt="Texturi reliefate — pelerină țesută în relief peste ținută crem" />
+              <div class="photo-label">Texturi reliefate</div>
+            </div>
+            <div class="photo-card" data-piece-index="8" role="button" tabindex="0" aria-label="Vezi piesa Construcții asimetrice">
+              <img loading="lazy" decoding="async" src="./assets/poza11.jpeg" width="451" height="677" alt="Construcții asimetrice — jachetă brună petrecută și pantaloni ampli" />
+              <div class="photo-label">Construcții asimetrice</div>
+            </div>
+            <div class="photo-card" data-piece-index="9" role="button" tabindex="0" aria-label="Vezi piesa Tehnici suprapuse">
+              <img loading="lazy" decoding="async" src="./assets/poza12.jpeg" width="439" height="658" alt="Tehnici suprapuse — bluză texturată crem și fustă bej" />
+              <div class="photo-label">Tehnici suprapuse</div>
+            </div>
+            <div class="photo-card" data-piece-index="10" role="button" tabindex="0" aria-label="Vezi piesa Finisaje artizanale">
+              <img loading="lazy" decoding="async" src="./assets/poza13.jpeg" width="442" height="663" alt="Finisaje artizanale — tunică bej cu fustă brună cu aplicații geometrice, umbrelă și evantai" />
+              <div class="photo-label">Finisaje artizanale</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SVG SYMBOL PENTRU SPINNER -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="atelier-spin" viewBox="0 0 56 56">
+        <rect x="25" y="4" width="6" height="14" rx="3" fill="currentColor" opacity="1"/>
+        <rect x="25" y="4" width="6" height="14" rx="3" fill="currentColor" opacity="0.3" transform="rotate(45 28 28)"/>
+        <rect x="25" y="4" width="6" height="14" rx="3" fill="currentColor" opacity="0.6" transform="rotate(90 28 28)"/>
+        <rect x="25" y="4" width="6" height="14" rx="3" fill="currentColor" opacity="0.2" transform="rotate(135 28 28)"/>
+        <rect x="25" y="4" width="6" height="14" rx="3" fill="currentColor" opacity="0.4" transform="rotate(180 28 28)"/>
+        <rect x="25" y="4" width="6" height="14" rx="3" fill="currentColor" opacity="0.5" transform="rotate(225 28 28)"/>
+        <rect x="25" y="4" width="6" height="14" rx="3" fill="currentColor" opacity="0.8" transform="rotate(270 28 28)"/>
+        <rect x="25" y="4" width="6" height="14" rx="3" fill="currentColor" opacity="0.1" transform="rotate(315 28 28)"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- SECȚIUNEA 5: PROCESUL DE CREAȚIE (3D) -->
+  <section class="section finale-list" id="finaleSection" aria-label="Procesul de creație">
+    <div class="finale-list__wrap">
+      <div class="finale-main__wrap">
+
+        <!-- SLIDE 01 · PAȘII 1–2 -->
+        <div class="finale-slide">
+          <div class="finale-perspective">
+            <div class="finale-content s1">
+              <div class="finale-top">
+                <div class="finale-eyebrow">PROCESUL DE CREAȚIE · PAȘII 01–02</div>
+                <div class="finale-title-row">
+                  <h3 class="finale-h">Alegi conceptul,<br>definești <span class="it">stilul.</span></h3>
+                  <div class="finale-num">01<span>·02</span></div>
+                </div>
+                <div class="finale-info-grid">
+                  <div>
+                    <div class="finale-tag"><span class="finale-dot"></span><span class="sn">01</span>Alegi conceptul</div>
+                    <p class="finale-p">Pornim de la personalitatea ta, pentru a defini o piesă unicat cu echilibru între formă și expresie personală.</p>
+                  </div>
+                  <div>
+                    <div class="finale-tag"><span class="finale-dot"></span><span class="sn">02</span>Definești stilul</div>
+                    <p class="finale-p">Alegem elementele de la care pleacă inspirația și le adaptăm esteticii creației vestimentare.</p>
+                  </div>
+                </div>
+              </div>
+              <div class="finale-row">
+                <div class="finale-card w" data-piece-index="6">
+                  <img loading="lazy" decoding="async" src="./assets/poza9.jpeg" alt="Echilibru — trei siluete din colecție" />
+                  <div class="finale-cap"><span>Colecția „Finding Identity”</span><span>&rarr;</span></div>
+                </div>
+                <div class="finale-card pick" data-piece-index="1">
+                  <span class="finale-chip">Selectat</span>
+                  <img loading="lazy" decoding="async" src="./assets/poza4.jpeg" alt="Expresivitate" />
+                </div>
+                <div class="finale-card" data-piece-index="2">
+                  <img loading="lazy" decoding="async" src="./assets/poza5.jpeg" alt="Deconstrucție" />
+                </div>
+                <div class="finale-card" data-piece-index="5">
+                  <img loading="lazy" decoding="async" src="./assets/poza8.jpeg" alt="Introspecție" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SLIDE 02 · PAȘII 3–4 -->
+        <div class="finale-slide">
+          <div class="finale-perspective">
+            <div class="finale-content s2">
+              <div class="finale-top">
+                <div class="finale-eyebrow">PROCESUL DE CREAȚIE · PAȘII 03–04</div>
+                <div class="finale-title-row">
+                  <h3 class="finale-h">Măsuri exacte,<br>materiale <span class="it">alese.</span></h3>
+                  <div class="finale-num">03<span>·04</span></div>
+                </div>
+                <div class="finale-info-grid">
+                  <div>
+                    <div class="finale-tag"><span class="finale-dot"></span><span class="sn">03</span>Stabilim mărimea</div>
+                    <p class="finale-p">În urma unor măsurători atente și exacte.</p>
+                  </div>
+                  <div>
+                    <div class="finale-tag"><span class="finale-dot"></span><span class="sn">04</span>Alegem materialele</div>
+                    <p class="finale-p">Textura, tipul, culoarea.</p>
+                  </div>
+                </div>
+              </div>
+              <div class="finale-row">
+                <div class="finale-card w" data-piece-index="11">
+                  <span class="finale-chip">
+                    <svg class="finale-chip-spin"><use href="#atelier-spin"/></svg>
+                    <span>Măsurători…</span>
+                  </span>
+                  <img loading="lazy" decoding="async" src="./assets/poza14.jpeg" alt="Trei siluete — dialog de volume și texturi" />
+                  <div class="finale-cap"><span>In, stofă și inserții țesute manual</span><span>&rarr;</span></div>
+                </div>
+                <div class="finale-card" data-piece-index="3">
+                  <img loading="lazy" decoding="async" src="./assets/poza6.jpeg" alt="Asimetrie cu inserții artizanale" />
+                </div>
+                <div class="finale-card" data-piece-index="7">
+                  <img loading="lazy" decoding="async" src="./assets/poza10.jpeg" alt="Texturi reliefate" />
+                </div>
+                <div class="finale-card" data-piece-index="4">
+                  <img loading="lazy" decoding="async" src="./assets/poza7.jpeg" alt="Volumetrii" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SLIDE 03 · PAȘII 5–6 -->
+        <div class="finale-slide">
+          <div class="finale-perspective">
+            <div class="finale-content s3">
+              <div class="finale-top">
+                <div class="finale-eyebrow">PROCESUL DE CREAȚIE · PAȘII 05–06</div>
+                <div class="finale-title-row">
+                  <h3 class="finale-h">Tiparul prinde formă<br>la <span class="it">probă.</span></h3>
+                  <div class="finale-num">05<span>·06</span></div>
+                </div>
+                <div class="finale-info-grid">
+                  <div>
+                    <div class="finale-tag"><span class="finale-dot"></span><span class="sn">05</span>Construcția tiparului</div>
+                    <p class="finale-p">Croim materialul și facem proba.</p>
+                  </div>
+                  <div>
+                    <div class="finale-tag"><span class="finale-dot"></span><span class="sn">06</span>Probele și detaliile</div>
+                    <p class="finale-p">Fiecare creație are nevoie de ajustarea măsurilor în cadrul ședințelor din atelier.</p>
+                  </div>
+                </div>
+              </div>
+              <div class="finale-row">
+                <div class="finale-card w" data-piece-index="12">
+                  <img loading="lazy" decoding="async" src="./assets/poza15.jpeg" alt="Trei ipostaze ale identității" />
+                  <div class="finale-cap"><span>Ajustări în ședințele din atelier</span><span>&rarr;</span></div>
+                </div>
+                <div class="finale-card pick" data-piece-index="8">
+                  <span class="finale-chip">Probă</span>
+                  <img loading="lazy" decoding="async" src="./assets/poza11.jpeg" alt="Construcții asimetrice" />
+                </div>
+                <div class="finale-card" data-piece-index="9">
+                  <img loading="lazy" decoding="async" src="./assets/poza12.jpeg" alt="Tehnici suprapuse" />
+                </div>
+                <div class="finale-card" data-piece-index="10">
+                  <img loading="lazy" decoding="async" src="./assets/poza13.jpeg" alt="Finisaje artizanale" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SLIDE 04 · PAȘII 7–8 (FINAL) -->
+        <div class="finale-slide">
+          <div class="finale-perspective">
+            <div class="finale-content s4">
+              <div class="finale-top">
+                <div class="finale-eyebrow">PROCESUL DE CREAȚIE · PAȘII 07–08</div>
+                <div class="finale-title-row">
+                  <h3 class="finale-h">Detalii definite,<br>creație <span class="it">exclusivă.</span></h3>
+                  <div class="finale-num">07<span>·08</span></div>
+                </div>
+                <div class="finale-info-grid">
+                  <div>
+                    <div class="finale-tag"><span class="finale-dot"></span><span class="sn">07</span>Definirea detaliilor</div>
+                    <p class="finale-p">Geometria componentelor, închiderile și lungimile se stabilesc la finisare.</p>
+                  </div>
+                  <div>
+                    <div class="finale-tag"><span class="finale-dot"></span><span class="sn">08</span>Creație exclusivă</div>
+                    <p class="finale-p">Programează o consiliere vestimentară.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="finale-row">
+                <div class="finale-card w" data-open-modal="programare">
+                  <img loading="lazy" decoding="async" src="./assets/poza19.jpeg" alt="Portret de grup din colecția Finding Identity" />
+                  <div class="finale-cap"><span>Programează o consiliere vestimentară</span><span>&rarr;</span></div>
+                </div>
+                <div class="finale-card" data-piece-index="13">
+                  <img loading="lazy" decoding="async" src="./assets/poza16.jpeg" alt="Duo cu evantaie" />
+                </div>
+                <div class="finale-card" data-piece-index="14">
+                  <img loading="lazy" decoding="async" src="./assets/poza17.jpeg" alt="Mișcare și contrast" />
+                </div>
+                <div class="finale-card" data-piece-index="15">
+                  <img loading="lazy" decoding="async" src="./assets/poza18.jpeg" alt="Gestul și evantaiul" />
+                </div>
+              </div>
+
+              <div class="finale-closing-bar">
+                <div><strong>Pop Angela</strong> · Design Vestimentar · Timișoara 2026</div>
+                <div class="finale-closing-btns">
+                  <button type="button" class="finale-btn-secondary" data-open-modal="colecție">Vezi Colecția</button>
+                  <button type="button" class="finale-btn-primary" data-open-modal="programare">Programează o consultanță</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- GALERIA FINALĂ -->
+  <section class="section continuation-section" id="gallerySection" aria-labelledby="galleryTitle">
+    <div class="panel continuation-panel">
+      <div class="continuation-inner">
+        <div class="gallery-head">
+          <div>
+            <div class="continuation-eyebrow">Galeria finală · Finding Identity</div>
+            <h2 class="continuation-title" id="galleryTitle">Siluete în dialog</h2>
+          </div>
+          <p class="story-text">Ținutele colecției, privite împreună — volume, texturi și gesturi care compun aceeași poveste a identității.</p>
+        </div>
+
+        <div class="gallery-grid">
+          <div class="photo-card" data-piece-index="11" role="button" tabindex="0" aria-label="Vezi Dialog de siluete">
+            <img loading="lazy" decoding="async" src="./assets/poza14.jpeg" width="352" height="527" alt="Dialog de siluete — trei ținute în crem și brun" />
+            <div class="photo-label">Dialog de siluete</div>
+          </div>
+          <div class="photo-card" data-piece-index="12" role="button" tabindex="0" aria-label="Vezi Trei ipostaze">
+            <img loading="lazy" decoding="async" src="./assets/poza15.jpeg" width="353" height="529" alt="Trei ipostaze ale identității — trei ținute feminine" />
+            <div class="photo-label">Trei ipostaze</div>
+          </div>
+          <div class="photo-card" data-piece-index="13" role="button" tabindex="0" aria-label="Vezi Duo cu evantaie">
+            <img loading="lazy" decoding="async" src="./assets/poza16.jpeg" width="361" height="541" alt="Duo cu evantaie din dantelă" />
+            <div class="photo-label">Duo cu evantaie</div>
+          </div>
+          <div class="photo-card" data-piece-index="14" role="button" tabindex="0" aria-label="Vezi Mișcare și contrast">
+            <img loading="lazy" decoding="async" src="./assets/poza17.jpeg" width="359" height="538" alt="Mișcare și contrast — doi purtători în ținute crem pe fundal întunecat" />
+            <div class="photo-label">Mișcare și contrast</div>
+          </div>
+          <div class="photo-card" data-piece-index="15" role="button" tabindex="0" aria-label="Vezi Gestul și evantaiul">
+            <img loading="lazy" decoding="async" src="./assets/poza18.jpeg" width="361" height="541" alt="Gestul și evantaiul — ținută brună cu evantai din dantelă" />
+            <div class="photo-label">Gestul și evantaiul</div>
+          </div>
+          <div class="photo-card" data-piece-index="16" role="button" tabindex="0" aria-label="Vezi Portret de colecție">
+            <img loading="lazy" decoding="async" src="./assets/poza19.jpeg" width="361" height="541" alt="Portret de colecție — patru siluete din Finding Identity" />
+            <div class="photo-label">Portret de colecție</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTRIBUȚII & SUBSOL -->
+  <section class="section credits-section" id="creditsSection" aria-labelledby="creditsTitle">
+    <div class="panel credits-panel">
+      <h2 class="credits-title" id="creditsTitle">Contribuții</h2>
+      <dl class="credits-grid">
+        <div>
+          <dt>Transpunere în material (designul, croiul și cusutul)</dt>
+          <dd>Pop Angela</dd>
+        </div>
+        <div>
+          <dt>Coordonatori</dt>
+          <dd>Conf. Univ. Dr. Cristina Lazăr, Lect. Asoc. Dr. Corina Mutu</dd>
+        </div>
+        <div>
+          <dt>Fotografii</dt>
+          <dd>Laboratorul Foto FAD</dd>
+        </div>
+        <div>
+          <dt>Modele</dt>
+          <dd>Duță Alecsia Timeea, Apostol Antonia, Bot Mădălin, Duță Mirela Rocsana, Duță Arno Sami</dd>
+        </div>
+        <div>
+          <dt>Fotograf</dt>
+          <dd>Dehelean Dariana</dd>
+        </div>
+        <div>
+          <dt>Make-up</dt>
+          <dd>Lăcătuș Regina Elisabeta</dd>
+        </div>
+      </dl>
+
+      <footer class="site-footer">
+        <div class="site-footer-brand">
+          <img class="brand-logo" src="./assets/logo.jpeg" width="44" height="44" loading="lazy" decoding="async" alt="Logo Pop Angela" />
+          <span><strong>POP ANGELA</strong> · Design Vestimentar · © 2026</span>
+        </div>
+        <button type="button" class="cta-pill cta-light" data-open-modal="programare">Programează o consultanță</button>
+      </footer>
+    </div>
+  </section>
+
+  <!-- MODAL INTERACTIV -->
+  <div class="modal-backdrop" id="atelierModal" role="dialog" aria-modal="true" aria-labelledby="modalHeading">
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="modalClose" aria-label="Închide fereastra">&times;</button>
+
+      <div class="modal-tabs" role="tablist">
+        <button type="button" class="modal-tab-btn active" id="tabColectie" data-tab="colecție">Colecția Atelier</button>
+        <button type="button" class="modal-tab-btn" id="tabProgramare" data-tab="programare">Programează o consultanță</button>
+      </div>
+
+      <div id="panelColectie">
+        <div id="gridViewContainer">
+          <span class="modal-badge">FINDING IDENTITY · APASĂ PE O PIESĂ PENTRU DETALII</span>
+          <h3 class="modal-title" id="modalHeading">Colecția Atelier Pop Angela</h3>
+          <p class="modal-desc">
+            Colecția „Finding Identity” explorează identitatea personală prin siluete structurate și fluide, texturi naturale și finisaje artizanale. Selectează o creație pentru a descoperi povestea și detaliile ei.
+          </p>
+          <div class="lookbook-grid" id="lookbookGrid"></div>
+        </div>
+
+        <div class="piece-detail-view" id="pieceDetailView">
+          <button type="button" class="piece-detail-back" id="pieceBackBtn">&larr; Înapoi la colecție</button>
+          <div class="piece-detail-layout">
+            <div class="piece-detail-photo" id="detailPhoto">
+              <img id="detailImg" src="./assets/poza4.jpeg" alt="" decoding="async" loading="lazy" />
+            </div>
+            <div class="piece-detail-info">
+              <span class="piece-detail-tag" id="detailTag">CREAȚIE UNICAT</span>
+              <h4 class="piece-detail-title" id="detailTitle"></h4>
+              <p class="piece-detail-story" id="detailStory"></p>
+              <ul class="piece-detail-highlights" id="detailHighlights"></ul>
+              <button type="button" class="piece-detail-cta" id="detailBookBtn">Programează o consultanță pentru această piesă</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="panelProgramare" style="display: none;">
+        <span class="modal-badge">CONSILIERE VESTIMENTARĂ</span>
+        <h3 class="modal-title">Programează o consultanță</h3>
+        <p class="modal-desc">
+          Alege serviciul dorit, iar eu te voi contacta pentru stabilirea ședinței de consiliere vestimentară.
+        </p>
+        <form id="bookingForm" novalidate>
+          <div class="modal-form-grid">
+            <div class="modal-field full">
+              <label for="clientName">Nume, Prenume</label>
+              <input type="text" id="clientName" name="nume" required autocomplete="name" placeholder="Ex: Marinescu Alina" />
+            </div>
+            <div class="modal-field">
+              <label for="serviceType">Serviciu vestimentar</label>
+              <input type="text" id="serviceType" name="serviciu" list="serviceOptions" required placeholder="Ex: cămașă, fustă sau rochie" />
+              <datalist id="serviceOptions">
+                <option value="Cămașă"></option>
+                <option value="Fustă"></option>
+                <option value="Rochie"></option>
+                <option value="Pantaloni"></option>
+                <option value="Jachetă / sacou"></option>
+                <option value="Ținută completă"></option>
+              </datalist>
+            </div>
+            <div class="modal-field">
+              <label for="clientSize">Măsuri</label>
+              <select id="clientSize" name="masuri" required>
+                <option value="" disabled selected>Ex: XS, S, M, L, XL</option>
+                <option value="XS">XS</option>
+                <option value="S">S</option>
+                <option value="M">M</option>
+                <option value="L">L</option>
+                <option value="XL">XL</option>
+                <option value="Măsuri personalizate">Măsuri personalizate (la atelier)</option>
+              </select>
+            </div>
+            <div class="modal-field full">
+              <label for="clientNotes">Detalii:</label>
+              <textarea id="clientNotes" name="detalii" rows="2" placeholder="Ex: material, culoare, model"></textarea>
+            </div>
+            <div class="modal-field">
+              <label for="clientPhone">Telefon</label>
+              <input type="tel" id="clientPhone" name="telefon" required autocomplete="tel" inputmode="tel" placeholder="Ex: 07xx xxx xxx" />
+            </div>
+            <div class="modal-field">
+              <label for="clientEmail">E-mail</label>
+              <input type="email" id="clientEmail" name="email" required autocomplete="email" placeholder="alina@..." />
+            </div>
+          </div>
+          <button type="submit" class="modal-submit">Trimite cererea de programare</button>
+          <div class="modal-confirm" id="bookingConfirm" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      /* ================= 1. COLECȚIA (poza2 + poza4–poza19, căi locale directe) ================= */
+      const ALL_FILES = [
+        {
+          file: './assets/poza2.png',
+          wide: true,
+          title: 'Finding Identity · Cele 5 siluete',
+          tag: 'COLECȚIA DE REFERINȚĂ',
+          story: 'Cinci siluete care pun în dialog crem, bej și brun: suprapuneri petrecute, inserții țesute și volume ample. Fiecare ținută este o ipostază a aceleiași căutări — expresia identității personale.',
+          material: 'In, bumbac și stofă în tonuri naturale, cu inserții țesute manual',
+          fit: 'Croi lejer, petrecut, cu volume construite pe proporțiile purtătorului',
+          occasion: 'Prezentări de colecție, editoriale, ținute statement'
+        },
+        {
+          file: './assets/poza4.jpeg',
+          title: 'Expresivitate',
+          tag: 'COLAJ ATELIER · 01',
+          story: 'Tunică lungă din in, cu fante laterale și inserție brună, purtată peste o fustă amplă în ton de pământ. Gestul evantaiului din dantelă completează o siluetă verticală, teatrală.',
+          material: 'In natural, stofă brună și dantelă',
+          fit: 'Tunică alungită cu talie marcată, fustă amplă cu cădere liberă',
+          occasion: 'Evenimente artistice, vernisaje, apariții cu personalitate'
+        },
+        {
+          file: './assets/poza5.jpeg',
+          title: 'Deconstrucție',
+          tag: 'COLAJ ATELIER · 02',
+          story: 'Jachetă petrecută crem, cu umăr acoperit de o inserție țesută și cordoane lungi brune. Piesele sunt desfăcute și recompuse, astfel încât construcția devine vizibilă.',
+          material: 'Bumbac crem, țesătură texturată și cordoane din material contrastant',
+          fit: 'Jachetă supradimensionată petrecută, legată în talie',
+          occasion: 'Ținută de zi cu accent conceptual'
+        },
+        {
+          file: './assets/poza6.jpeg',
+          title: 'Asimetrie cu inserții artizanale',
+          tag: 'SILUETE STRUCTURATE · 01',
+          story: 'Pelerină scurtă din țesătură în relief, așezată asimetric peste pantaloni ampli crem. Benzile țesute manual creează ritm și lumină pe suprafața piesei.',
+          material: 'Țesătură artizanală în tonuri de ivoire și bej, bumbac crem',
+          fit: 'Pelerină cu linie asimetrică, pantaloni cu crac larg',
+          occasion: 'Apariții avangardiste, evenimente creative'
+        },
+        {
+          file: './assets/poza7.jpeg',
+          title: 'Volumetrii',
+          tag: 'SILUETE STRUCTURATE · 02',
+          story: 'Ansamblu brun cu jachetă petrecută și pantaloni foarte ampli, despicați lateral pentru a lăsa să se vadă un strat crem. Volumul se schimbă la fiecare pas.',
+          material: 'Stofă brună mată cu căptușeală crem la vedere',
+          fit: 'Pantaloni ampli cu fante laterale, jachetă cu umăr căzut',
+          occasion: 'Seară, scenă, ținute statement'
+        },
+        {
+          file: './assets/poza8.jpeg',
+          title: 'Introspecție',
+          tag: 'SILUETE FLUIDE · 01',
+          story: 'Ansamblu bej petrecut, cu jachetă cu revere largi și pantaloni drepți, purtat într-un decor de ierburi uscate. O ținută calmă, care invită la privire spre interior.',
+          material: 'In bej cu benzi brune',
+          fit: 'Jachetă petrecută, legată, cu pantaloni drepți și lejeri',
+          occasion: 'Zi, atelier, întâlniri relaxate'
+        },
+        {
+          file: './assets/poza9.jpeg',
+          title: 'Echilibru',
+          tag: 'SILUETE FLUIDE · 02',
+          story: 'Trei siluete puse alături: crem, brun și o inserție țesută care le leagă. Contrastul cromatic devine o formă de echilibru între ținute.',
+          material: 'In, stofă brună și țesătură texturată',
+          fit: 'Ansambluri lejere, cu suprapuneri și lungimi diferite',
+          occasion: 'Editorial, prezentare de colecție'
+        },
+        {
+          file: './assets/poza10.jpeg',
+          title: 'Texturi reliefate',
+          tag: 'TEXTURI NATURALE · 01',
+          story: 'Pelerină amplă cu fâșii țesute în relief, purtată peste o ținută crem. Textura este protagonista: lumina se prinde în fiecare rând.',
+          material: 'Țesătură în relief cu fire naturale, bumbac crem',
+          fit: 'Pelerină supradimensionată, pantaloni drepți',
+          occasion: 'Apariții de zi cu accent artizanal'
+        },
+        {
+          file: './assets/poza11.jpeg',
+          title: 'Construcții asimetrice',
+          tag: 'TEXTURI NATURALE · 02',
+          story: 'Jachetă brună petrecută cu poale asimetrice și pantaloni ampli. Linia de croi taie silueta în diagonală și îi dă mișcare.',
+          material: 'Stofă brună cu textură mată',
+          fit: 'Jachetă petrecută cu închidere laterală, pantaloni largi',
+          occasion: 'Seară, evenimente culturale'
+        },
+        {
+          file: './assets/poza12.jpeg',
+          title: 'Tehnici suprapuse',
+          tag: 'TEXTURI NATURALE · 03',
+          story: 'Bluză crem cu inserții texturate și cordon brun, purtată peste o fustă bej. Straturile se suprapun fără să încarce silueta.',
+          material: 'Bumbac crem, țesătură texturată, in bej',
+          fit: 'Bluză lejeră legată în talie, fustă cu linie dreaptă',
+          occasion: 'Zi, ieșiri urbane'
+        },
+        {
+          file: './assets/poza13.jpeg',
+          title: 'Finisaje artizanale',
+          tag: 'TEXTURI NATURALE · 04',
+          story: 'Tunică bej cu fustă brună stratificată și aplicații geometrice deschise la culoare. Detaliile cusute de mână dau caracter întregii siluete.',
+          material: 'In bej, stofă brună, aplicații cusute manual',
+          fit: 'Tunică lungă peste fustă în straturi',
+          occasion: 'Evenimente speciale, scenă'
+        },
+        {
+          file: './assets/poza14.jpeg',
+          title: 'Dialog de siluete',
+          tag: 'GALERIA FINALĂ · 01',
+          story: 'Trei ținute — crem, brun și o pelerină texturată văzută din spate — compun un dialog despre volum și direcție.',
+          material: 'In, stofă brună, țesătură în relief',
+          fit: 'Croi lejer, suprapus, unisex',
+          occasion: 'Editorial, colecție capsulă'
+        },
+        {
+          file: './assets/poza15.jpeg',
+          title: 'Trei ipostaze',
+          tag: 'GALERIA FINALĂ · 02',
+          story: 'Trei ținute feminine din aceeași familie: jachete petrecute, fuste în straturi și aplicații geometrice. Aceeași identitate, trei ipostaze.',
+          material: 'In crem și bej, stofă brună',
+          fit: 'Jachete petrecute, fuste lungi stratificate',
+          occasion: 'Ținute coordonate, evenimente'
+        },
+        {
+          file: './assets/poza16.jpeg',
+          title: 'Duo cu evantaie',
+          tag: 'GALERIA FINALĂ · 03',
+          story: 'Două siluete cu tunici lungi și inserții închise la culoare, accentuate de evantaie din dantelă albă și neagră.',
+          material: 'In bej cu inserții brune, dantelă',
+          fit: 'Tunici alungite peste fuste ample',
+          occasion: 'Scenă, prezentări, fotografie de modă'
+        },
+        {
+          file: './assets/poza17.jpeg',
+          title: 'Mișcare și contrast',
+          tag: 'GALERIA FINALĂ · 04',
+          story: 'Pe fundal întunecat, ținutele crem devin mișcare: jachetă petrecută și pelerină texturată, surprinse într-un gest dinamic.',
+          material: 'Bumbac crem, țesătură în relief',
+          fit: 'Croi amplu, cu libertate totală de mișcare',
+          occasion: 'Performance, editorial'
+        },
+        {
+          file: './assets/poza18.jpeg',
+          title: 'Gestul și evantaiul',
+          tag: 'GALERIA FINALĂ · 05',
+          story: 'Ansamblu brun cu volume ample și evantai din dantelă albă — un gest care pune în lumină contrastul dintre material și ornament.',
+          material: 'Stofă brună, dantelă',
+          fit: 'Jachetă petrecută, pantaloni ampli',
+          occasion: 'Seară, scenă'
+        },
+        {
+          file: './assets/poza19.jpeg',
+          title: 'Portret de colecție',
+          tag: 'GALERIA FINALĂ · 06',
+          story: 'Siluetele colecției reunite într-un singur cadru: inserții țesute, revere petrecute și tonuri naturale care se răspund unele altora.',
+          material: 'In, stofă și țesături texturate',
+          fit: 'Ansambluri pe măsură, cu suprapuneri',
+          occasion: 'Prezentarea colecției Finding Identity'
+        }
+      ];
+
+      function handleImageError(img) {
+        img.style.opacity = '0';
+        console.warn('Imagine indisponibilă:', img.getAttribute('src'));
+      }
+
+      function bindCleanImageError(img) {
+        if (!img || img.dataset.errBound) return;
+        img.dataset.errBound = '1';
+        img.addEventListener('error', () => handleImageError(img));
+        if (img.complete && img.naturalWidth === 0 && img.getAttribute('src')) handleImageError(img);
+      }
+
+      document.querySelectorAll('img').forEach(bindCleanImageError);
+
+      /* ================= 2. SCALARE & POTRIVIRE CUVÂNT COLAJ ================= */
+      function getUnit() {
+        const vw = window.innerWidth;
+        const svh = document.documentElement.clientHeight || window.innerHeight;
+        if (vw < 821) return vw / 390;
+        return Math.min(vw / 1440, svh / 956);
+      }
+
+      const collageWordEl = document.getElementById('collageWord');
+      function fitCollageWord() {
+        if (!collageWordEl) return;
+        const u = getUnit();
+        const isPhone = window.innerWidth < 821;
+        const targetW = (isPhone ? 342 : 1048) * u;
+        collageWordEl.style.letterSpacing = '0px';
+        const naturalW = collageWordEl.getBoundingClientRect().width;
+        const chars = collageWordEl.textContent.trim().length;
+        if (naturalW > 0 && chars > 1) {
+          const spacing = (targetW - naturalW) / (chars - 1);
+          collageWordEl.style.letterSpacing = `${spacing}px`;
+        }
+      }
+
+      /* ================= 3. HELPERI DE ANIMAȚIE ================= */
+      function fadeIn(el, duration, easing = 'cubic-bezier(.25,.6,.3,1)', delay = 0) {
+        if (!el) return;
+        if (reducedMotion) {
+          el.style.opacity = '1';
+          return;
+        }
+        el.animate([{ opacity: 0 }, { opacity: 1 }], { duration, delay, easing, fill: 'forwards' });
+      }
+
+      function cubicBezier(x1, y1, x2, y2) {
+        return function (t) {
+          if (t <= 0) return 0;
+          if (t >= 1) return 1;
+          let u = t;
+          for (let i = 0; i < 6; i++) {
+            const x = 3 * (1 - u) * (1 - u) * u * x1 + 3 * (1 - u) * u * u * x2 + u * u * u - t;
+            const dx = 3 * (1 - u) * (1 - u) * x1 + 6 * (1 - u) * u * (x2 - x1) + 3 * u * u * (1 - x2);
+            if (Math.abs(dx) < 1e-6) break;
+            u -= x / dx;
+            u = Math.max(0, Math.min(1, u));
+          }
+          return 3 * (1 - u) * (1 - u) * u * y1 + 3 * (1 - u) * u * u * y2 + u * u * u;
+        };
+      }
+
+      function stripReveal(el, duration, pitchPx, phasePx, curveFn, onDone) {
+        if (!el) return;
+        const isDesktop = window.innerWidth >= 821;
+
+        if (reducedMotion || isDesktop) {
+          el.style.maskImage = 'none';
+          el.style.webkitMaskImage = 'none';
+          if (reducedMotion) {
+            el.style.opacity = '1';
+            if (onDone) onDone();
+            return;
+          }
+          const anim = el.animate([{ opacity: 0 }, { opacity: 1 }], {
+            duration: Math.min(duration, 420),
+            easing: 'cubic-bezier(.25,.6,.3,1)',
+            fill: 'forwards'
+          });
+          anim.onfinish = () => {
+            el.style.opacity = '1';
+            if (onDone) onDone();
+          };
+          return;
+        }
+
+        el.style.opacity = '1';
+        const P = Math.max(1, pitchPx);
+        const posY = ((phasePx % P) + P) % P;
+        const start = performance.now();
+
+        function tick(now) {
+          const raw = Math.min(1, (now - start) / duration);
+          const f = curveFn(raw);
+          const a = Math.max(0.6, f * P);
+          const mask = `repeating-linear-gradient(180deg, #000 0px, #000 ${a}px, transparent ${a}px, transparent ${P}px)`;
+          el.style.maskImage = mask;
+          el.style.webkitMaskImage = mask;
+          el.style.maskPosition = `0px ${posY}px`;
+          el.style.webkitMaskPosition = `0px ${posY}px`;
+
+          if (raw < 1) {
+            requestAnimationFrame(tick);
+          } else {
+            el.style.maskImage = 'none';
+            el.style.webkitMaskImage = 'none';
+            el.style.maskPosition = '';
+            el.style.webkitMaskPosition = '';
+            if (onDone) onDone();
+          }
+        }
+        requestAnimationFrame(tick);
+      }
+
+      /* ================= 4. DECLANȘATOR COLAJ ================= */
+      const collageSection = document.getElementById('collageSection');
+      const collageCentrePhoto = document.getElementById('collageCentrePhoto');
+      let collageTriggered = false;
+
+      function triggerCollage() {
+        if (collageTriggered) return;
+        collageTriggered = true;
+        const u = getUnit();
+
+        stripReveal(collageCentrePhoto, 470, 40 * u, 0, cubicBezier(0.3, 0, 0.2, 1));
+
+        [
+          document.querySelector('.collage-eyebrow'),
+          document.querySelector('.collage-card-right'),
+          collageWordEl,
+          document.querySelector('.collage-copy-tl'),
+          document.querySelector('.collage-copy-bl')
+        ].forEach((el) => fadeIn(el, 500, 'cubic-bezier(.45,0,.35,1)'));
+      }
+
+      function checkSectionTriggers() {
+        if (collageTriggered || !collageSection) return;
+        const r = collageSection.getBoundingClientRect();
+        if (r.top < window.innerHeight * 0.72 && r.bottom > 0) triggerCollage();
+      }
+
+      if ('IntersectionObserver' in window && collageSection) {
+        const collageObserver = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              triggerCollage();
+              collageObserver.disconnect();
+            }
+          });
+        }, { threshold: 0.15 });
+        collageObserver.observe(collageSection);
+      }
+
+      window.addEventListener('scroll', checkSectionTriggers, { passive: true });
+
+      /* ================= 5. GALERIA MODALULUI & DETALII ================= */
+      const lookbookGrid = document.getElementById('lookbookGrid');
+      const gridViewContainer = document.getElementById('gridViewContainer');
+      const pieceDetailView = document.getElementById('pieceDetailView');
+      const pieceBackBtn = document.getElementById('pieceBackBtn');
+      const detailPhoto = document.getElementById('detailPhoto');
+      const detailImg = document.getElementById('detailImg');
+      const detailTag = document.getElementById('detailTag');
+      const detailTitle = document.getElementById('detailTitle');
+      const detailStory = document.getElementById('detailStory');
+      const detailHighlights = document.getElementById('detailHighlights');
+      const detailBookBtn = document.getElementById('detailBookBtn');
+      let selectedPieceTitle = '';
+      let galleryBuilt = false;
+
+      function ensureGalleryBuilt() {
+        if (galleryBuilt) return;
+        galleryBuilt = true;
+        const frag = document.createDocumentFragment();
+
+        ALL_FILES.forEach((item) => {
+          const card = document.createElement('div');
+          card.className = 'lookbook-item' + (item.wide ? ' wide' : '');
+          card.setAttribute('role', 'button');
+          card.setAttribute('tabindex', '0');
+          card.setAttribute('aria-label', `Vezi detalii pentru ${item.title}`);
+
+          const img = document.createElement('img');
+          img.loading = 'lazy';
+          img.decoding = 'async';
+          img.src = item.file;
+          img.alt = item.title;
+          bindCleanImageError(img);
+
+          const hint = document.createElement('span');
+          hint.className = 'lookbook-badge-hint';
+          hint.textContent = 'Detalii';
+
+          const cap = document.createElement('div');
+          cap.className = 'lookbook-caption';
+          cap.textContent = item.title;
+
+          card.append(img, hint, cap);
+          card.addEventListener('click', () => openPieceDetail(item));
+          card.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              openPieceDetail(item);
+            }
+          });
+          frag.appendChild(card);
+        });
+
+        lookbookGrid.appendChild(frag);
+      }
+
+      function showGridView() {
+        ensureGalleryBuilt();
+        pieceDetailView.style.display = 'none';
+        gridViewContainer.style.display = 'block';
+      }
+
+      function openPieceDetail(item) {
+        selectedPieceTitle = item.title;
+        detailPhoto.classList.toggle('wide', !!item.wide);
+        detailImg.style.opacity = '1';
+        detailImg.src = item.file;
+        detailImg.alt = item.title;
+        detailTag.textContent = item.tag;
+        detailTitle.textContent = item.title;
+        detailStory.textContent = item.story;
+        detailHighlights.innerHTML = '';
+        [['Material', item.material], ['Croi', item.fit], ['Recomandat pentru', item.occasion]].forEach(([k, v]) => {
+          const li = document.createElement('li');
+          const strong = document.createElement('strong');
+          strong.textContent = `${k}: `;
+          li.append(strong, v);
+          detailHighlights.appendChild(li);
+        });
+        gridViewContainer.style.display = 'none';
+        pieceDetailView.style.display = 'block';
+        const card = modal.querySelector('.modal-card');
+        if (card) card.scrollTop = 0;
+      }
+
+      bindCleanImageError(detailImg);
+      pieceBackBtn.addEventListener('click', showGridView);
+
+      const modal = document.getElementById('atelierModal');
+      const modalClose = document.getElementById('modalClose');
+      const bookingForm = document.getElementById('bookingForm');
+      const bookingConfirm = document.getElementById('bookingConfirm');
+      const clientNotes = document.getElementById('clientNotes');
+      let lastFocus = null;
+
+      const tabs = {
+        'colecție': { btn: document.getElementById('tabColectie'), panel: document.getElementById('panelColectie') },
+        'programare': { btn: document.getElementById('tabProgramare'), panel: document.getElementById('panelProgramare') }
+      };
+
+      function switchTab(tabKey) {
+        const key = tabs[tabKey] ? tabKey : 'colecție';
+        bookingConfirm.style.display = 'none';
+        if (key === 'colecție') showGridView();
+        Object.keys(tabs).forEach((k) => {
+          const isMatch = k === key;
+          tabs[k].btn.classList.toggle('active', isMatch);
+          tabs[k].panel.style.display = isMatch ? 'block' : 'none';
+        });
+      }
+
+      function openModal() {
+        lastFocus = document.activeElement;
+        modal.classList.add('open');
+        document.body.style.overflow = 'hidden';
+        modalClose.focus({ preventScroll: true });
+      }
+
+      function closeModal() {
+        modal.classList.remove('open');
+        document.body.style.overflow = '';
+        if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+      }
+
+      detailBookBtn.addEventListener('click', () => {
+        switchTab('programare');
+        if (selectedPieceTitle && clientNotes) {
+          clientNotes.value = `Sunt interesată de piesa: ${selectedPieceTitle}`;
+        }
+      });
+
+      document.querySelectorAll('[data-tab]').forEach((btn) => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      document.querySelectorAll('[data-open-modal]').forEach((trigger) => {
+        trigger.addEventListener('click', (e) => {
+          e.preventDefault();
+          switchTab(trigger.dataset.openModal);
+          openModal();
+        });
+      });
+
+      document.querySelectorAll('[data-piece-index]').forEach((card) => {
+        const open = (e) => {
+          e.preventDefault();
+          const idx = parseInt(card.dataset.pieceIndex, 10) || 0;
+          switchTab('colecție');
+          if (ALL_FILES[idx]) openPieceDetail(ALL_FILES[idx]);
+          openModal();
+        };
+        card.addEventListener('click', open);
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') open(e);
+        });
+      });
+
+      modalClose.addEventListener('click', closeModal);
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
+      });
+
+      bookingForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const fields = Array.from(bookingForm.querySelectorAll('input, select, textarea'));
+        const firstInvalid = fields.find((f) => !f.checkValidity());
+        if (firstInvalid) {
+          firstInvalid.reportValidity();
+          return;
+        }
+        const name = document.getElementById('clientName').value.trim();
+        const service = document.getElementById('serviceType').value.trim();
+        bookingConfirm.textContent = `Mulțumesc, ${name}! Cererea ta pentru „${service}” a fost înregistrată. Te voi contacta în cel mai scurt timp pentru stabilirea ședinței de consiliere vestimentară.`;
+        bookingConfirm.style.display = 'block';
+        bookingForm.reset();
+      });
+
+      /* ================= 6. INIȚIALIZARE LAYOUT ================= */
+      function onLayoutRefresh() {
+        fitCollageWord();
+        checkSectionTriggers();
+      }
+
+      window.addEventListener('resize', onLayoutRefresh, { passive: true });
+
+      /* ================= 7. ANIMAȚIE FINAL 3D PINNED STACK (GSAP) ================= */
+      function initFinale3D() {
+        if (reducedMotion || typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') return;
+        gsap.registerPlugin(ScrollTrigger);
+        const finaleSlides = gsap.utils.toArray('.finale-slide');
+        finaleSlides.forEach((slide, idx) => {
+          if (idx === finaleSlides.length - 1) return;
+          const wrap = slide.querySelector('.finale-perspective');
+          const content = slide.querySelector('.finale-content');
+          if (!wrap || !content) return;
+
+          const tiltZ = (Math.random() - 0.5) * 10;
+
+          gsap.to(content, {
+            rotationZ: tiltZ,
+            scale: 0.7,
+            rotationX: 40,
+            ease: 'power1.in',
+            scrollTrigger: {
+              trigger: slide,
+              pin: wrap,
+              start: 'top 0%',
+              end: () => '+=' + window.innerHeight,
+              scrub: true,
+              invalidateOnRefresh: true
+            }
+          });
+
+          gsap.to(content, {
+            autoAlpha: 0,
+            ease: 'power1.in',
+            scrollTrigger: {
+              trigger: content,
+              start: 'top -80%',
+              end: () => '+=' + (0.5 * window.innerHeight),
+              scrub: true,
+              invalidateOnRefresh: true
+            }
+          });
+        });
+
+        window.addEventListener('load', () => ScrollTrigger.refresh(), { once: true });
+        if (document.fonts && document.fonts.ready) {
+          document.fonts.ready.then(() => {
+            fitCollageWord();
+            ScrollTrigger.refresh();
+          });
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', () => {
+          onLayoutRefresh();
+          initFinale3D();
+        });
+      } else {
+        onLayoutRefresh();
+        initFinale3D();
+      }
+    })();
+  </script>
+</body>
+</html>
